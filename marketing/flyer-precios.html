@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Flyer Precios</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1350px; overflow: hidden; }
+  body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(160deg, #063b3a 0%, #0b5d57 45%, #0e7a6e 100%);
+    color: #fff;
+    position: relative;
+  }
+  .blob { position: absolute; border-radius: 50%; filter: blur(2px); opacity: .18; background: #5eead4; }
+  .b1 { width: 520px; height: 520px; top: -180px; right: -160px; }
+  .b2 { width: 380px; height: 380px; bottom: -140px; left: -120px; background: #a7f3d0; }
+  .wrap { position: relative; padding: 56px 64px; height: 100%; display: flex; flex-direction: column; }
+
+  .brand { display: flex; align-items: center; gap: 14px; font-weight: 800; letter-spacing: 3px; font-size: 22px; color: #a7f3d0; }
+  .cross { width: 44px; height: 44px; background: #fff; border-radius: 10px; position: relative; }
+  .cross::before, .cross::after { content: ""; position: absolute; background: #0e7a6e; border-radius: 3px; }
+  .cross::before { width: 10px; height: 28px; left: 17px; top: 8px; }
+  .cross::after { width: 28px; height: 10px; left: 8px; top: 17px; }
+
+  h1 { font-size: 64px; line-height: 1.05; font-weight: 900; margin-top: 30px; }
+  h1 span { color: #fde047; }
+  .sub { font-size: 25px; color: #ccfbf1; margin-top: 12px; }
+
+  .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin-top: 38px; }
+  .card { background: #fff; color: #0f3b38; border-radius: 26px; padding: 30px 30px 26px; position: relative; box-shadow: 0 18px 40px rgba(0,0,0,.25); }
+  .card.featured { outline: 5px solid #fde047; }
+  .tag { position: absolute; top: -16px; right: 24px; background: #fde047; color: #3f2d00; font-weight: 800; font-size: 16px; padding: 6px 14px; border-radius: 99px; }
+  .card h3 { font-size: 27px; font-weight: 800; color: #0b5d57; }
+  .card .who { font-size: 18px; color: #4b6b68; margin-top: 4px; }
+  .price { display: flex; align-items: baseline; gap: 6px; margin-top: 14px; }
+  .price .cur { font-size: 32px; font-weight: 800; }
+  .price .num { font-size: 92px; font-weight: 900; line-height: 1; color: #0e7a6e; }
+  .price .per { font-size: 22px; color: #4b6b68; font-weight: 600; }
+  .card ul { list-style: none; margin-top: 14px; font-size: 19px; }
+  .card li { padding: 5px 0 5px 30px; position: relative; }
+  .card li::before { content: "✔"; position: absolute; left: 0; color: #10b981; font-weight: 900; }
+
+  .addon { margin-top: 26px; background: rgba(255,255,255,.1); border: 2px dashed #a7f3d0; border-radius: 22px; padding: 20px 28px; display: flex; align-items: center; justify-content: space-between; }
+  .addon .t { font-size: 27px; font-weight: 800; }
+  .addon .d { font-size: 19px; color: #ccfbf1; margin-top: 2px; }
+  .addon .p { font-size: 46px; font-weight: 900; color: #fde047; white-space: nowrap; }
+
+  .branch { margin-top: 26px; background: #fde047; color: #3a2c00; border-radius: 26px; padding: 26px 30px; }
+  .branch .head { display: flex; justify-content: space-between; align-items: center; }
+  .branch h2 { font-size: 31px; font-weight: 900; }
+  .branch .formula { font-size: 21px; font-weight: 700; background: #3a2c00; color: #fde047; padding: 8px 16px; border-radius: 12px; }
+  .branch .note { font-size: 18px; margin-top: 6px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 20px; }
+  th { text-align: left; font-size: 16px; text-transform: uppercase; letter-spacing: 1px; padding: 6px 8px; border-bottom: 2px solid #3a2c00; }
+  td { padding: 7px 8px; border-bottom: 1px solid rgba(58,44,0,.2); }
+  td.calc { color: #6b5600; }
+  td.res { font-weight: 900; font-size: 24px; text-align: right; }
+  th.r { text-align: right; }
+
+  .foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; font-size: 20px; color: #ccfbf1; }
+  .foot b { color: #fff; font-size: 24px; }
+</style>
+</head>
+<body>
+  <div class="blob b1"></div><div class="blob b2"></div>
+  <div class="wrap">
+    <div class="brand"><div class="cross"></div>SOFTEVOLUTION</div>
+
+    <h1>Sistema para tu <span>Botica</span></h1>
+    <p class="sub">Ventas, stock y cuadre de caja — desde la laptop o el celular.</p>
+
+    <div class="plans">
+      <div class="card">
+        <h3>Plan Empleada</h3>
+        <div class="who">1 usuario para tu trabajadora</div>
+        <div class="price"><span class="cur">S/</span><span class="num">40</span><span class="per">/mes</span></div>
+        <ul>
+          <li>Registro de ventas</li>
+          <li>Control de stock</li>
+          <li>Cuadre de caja</li>
+        </ul>
+      </div>
+      <div class="card featured">
+        <div class="tag">RECOMENDADO</div>
+        <h3>Plan Administrador</h3>
+        <div class="who">Empleada + usuario administrador</div>
+        <div class="price"><span class="cur">S/</span><span class="num">80</span><span class="per">/mes</span></div>
+        <ul>
+          <li>Todo el Plan Empleada</li>
+          <li>Reportes desde tu celular</li>
+          <li>Supervisa caja y stock</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="addon">
+      <div>
+        <div class="t">+ Facturación electrónica</div>
+        <div class="d">Boletas y facturas, se suma a cualquier plan</div>
+      </div>
+      <div class="p">+ S/ 20</div>
+    </div>
+
+    <div class="branch">
+      <div class="head">
+        <h2>¿Abres otra sucursal?</h2>
+        <div class="formula">El doble − S/ 20</div>
+      </div>
+      <div class="note">Descuento especial por la confianza depositada en nosotros 💛</div>
+      <table>
+        <tr><th>Plan (2 sedes)</th><th>Cálculo</th><th class="r">Total</th></tr>
+        <tr><td>Empleada</td><td class="calc">40 × 2 − 20</td><td class="res">S/ 60</td></tr>
+        <tr><td>Empleada + Facturación</td><td class="calc">60 × 2 − 20</td><td class="res">S/ 100</td></tr>
+        <tr><td>Administrador</td><td class="calc">80 × 2 − 20</td><td class="res">S/ 140</td></tr>
+        <tr><td>Administrador + Facturación</td><td class="calc">100 × 2 − 20</td><td class="res">S/ 180</td></tr>
+      </table>
+    </div>
+
+    <div class="foot">
+      <div><b>¡Pide tu demo gratis!</b></div>
+      <div>Soporte y actualizaciones incluidos</div>
+    </div>
+  </div>
+</body>
+</html>

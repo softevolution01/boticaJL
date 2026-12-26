@@ -1,0 +1,13 @@
+# Dependencias y compilados
+node_modules/
+dist/
+
+# Secretos: NUNCA subir (cada ambiente configura los suyos)
+.env
+.env.*
+!.env.example
+!frontend/.env.development
+
+# Archivos locales
+scratch-check.ts
+*.log

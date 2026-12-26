@@ -1,0 +1,9 @@
+{
+  "name": "Botica Vida Sana",
+  "short_name": "Botica",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#e6e4df",
+  "theme_color": "#3a4a44",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

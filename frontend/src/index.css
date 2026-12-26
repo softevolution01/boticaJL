@@ -1,0 +1,30 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { font-size: 17px; }
+@media (min-width: 1024px) { html { font-size: 17.5px; } }
+html, body {
+  background: rgb(var(--fondo));
+  color: rgb(var(--texto));
+  -webkit-tap-highlight-color: transparent;
+}
+.tabular { font-variant-numeric: tabular-nums; }
+
+/* Superficies: en lugar de blanco puro se usa el color "tarjeta" del tema */
+.bg-white { background-color: rgb(var(--tarjeta)); }
+.bg-white\/95 { background-color: rgb(var(--tarjeta) / .95); }
+
+@layer components {
+  .input { @apply w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-base text-slate-900 outline-none placeholder:text-slate-400 focus:border-marca-600 focus:ring-2 focus:ring-marca-200; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 font-semibold transition active:scale-[.98] disabled:opacity-50; }
+  .btn-primario { @apply btn bg-marca-700 text-white hover:brightness-110; }
+  .btn-secundario { @apply btn border border-slate-300 bg-white text-slate-700 hover:bg-slate-50; }
+}
+
+/* Encabezados y degradados: gris verdoso sobrio (no deslumbra de día ni cansa de noche) */
+.fondo-marca { background-color: #3a4a44; }
+.degradado-marca { background-image: linear-gradient(to bottom right, #475a53, #33413c); }
+
+/* Barras de desplazamiento discretas */
+* { scrollbar-width: thin; scrollbar-color: rgb(var(--slate-300)) transparent; }

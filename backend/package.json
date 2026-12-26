@@ -1,0 +1,26 @@
+{
+  "name": "botica-api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "API de la botica: ventas, caja, stock, traslados, contabilidad y auditoría",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch --env-file=.env src/server.js",
+    "db:init": "node scripts/db-init.js",
+    "db:demo": "node scripts/db-init.js --demo"
+  },
+  "dependencies": {
+    "@fastify/cors": "11.4.3",
+    "@fastify/helmet": "13.2.1",
+    "@fastify/jwt": "10.2.10",
+    "@fastify/rate-limit": "11.3.1",
+    "bcryptjs": "2.4.3",
+    "fastify": "5.12.10",
+    "pg": "8.23.1"
+  }
+}
