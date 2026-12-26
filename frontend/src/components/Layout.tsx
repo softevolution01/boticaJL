@@ -49,13 +49,27 @@ export default function Layout() {
   const [porRecibir, setPorRecibir] = useState(0)
   const { pathname } = useLocation()
   useEffect(() => setAbierto(false), [pathname])
-  // Aviso de traslados que esperan confirmación de ingreso en la sede
+  // Aviso de traslados que esperan confirmación de ingreso en la sede.
+  // Para no gastar backend/BD en Railway: solo consulta si la pestaña está a la vista y alguien
+  // la usó en los últimos 10 minutos (una PC olvidada con el sistema abierto no hace consultas).
   useEffect(() => {
     if (usuario?.rol !== 'vendedora' || config.sedesActivas < 2) return
+    let ultimoUso = Date.now()
+    const uso = () => { ultimoUso = Date.now() }
     const ver = () => getTrasladosPendientes().then((r) => setPorRecibir(r.porRecibir)).catch(() => {})
+    const tic = () => { if (document.visibilityState === 'visible' && Date.now() - ultimoUso < 10 * 60_000) ver() }
+    const alVolver = () => { if (document.visibilityState === 'visible') { uso(); ver() } }
     ver()
-    const t = setInterval(ver, 60_000)
-    return () => clearInterval(t)
+    const t = setInterval(tic, 2 * 60_000)
+    window.addEventListener('pointerdown', uso)
+    window.addEventListener('keydown', uso)
+    document.addEventListener('visibilitychange', alVolver)
+    return () => {
+      clearInterval(t)
+      window.removeEventListener('pointerdown', uso)
+      window.removeEventListener('keydown', uso)
+      document.removeEventListener('visibilitychange', alVolver)
+    }
   }, [usuario, pathname, config.sedesActivas])
 
   // Con una sola sede activa no hay a dónde trasladar: se oculta la opción

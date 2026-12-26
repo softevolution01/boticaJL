@@ -402,7 +402,8 @@ INSERT INTO proveedores (nombre) VALUES
   ('Droguería Los Andes E.I.R.L.'), ('Farma Norte Distribuciones')
 ON CONFLICT (nombre) DO NOTHING;
 
--- Catálogo base (precios referenciales; la admin los ajusta desde "Productos")
+-- Catálogo base (precios referenciales; la admin los ajusta desde "Productos").
+-- Solo se carga UNA vez, en una base nueva: la marca CATALOGO_BASE evita que vuelva si se borraron los productos.
 INSERT INTO productos (nombre, dci, concentracion, forma, laboratorio, requiere_receta,
                        unidades_por_blister, blisters_por_caja, precio_unidad, precio_blister, precio_caja, costo_unidad, stock_minimo)
 SELECT * FROM (VALUES
@@ -429,4 +430,6 @@ SELECT * FROM (VALUES
   ('Gasa estéril','Gasa','10 x 10 cm','Sobre','Medical',false,1,1,0.80,NULL,NULL,0.30,30),
   ('Mascarilla KN95','Mascarilla','Adulto','Unidad','3M',false,1,1,2.50,NULL,NULL,0.90,30)
 ) AS v(nombre, dci, concentracion, forma, laboratorio, requiere_receta, upb, bpc, pu, pb, pc, costo, minimo)
-WHERE NOT EXISTS (SELECT 1 FROM productos);
+WHERE NOT EXISTS (SELECT 1 FROM productos)
+  AND NOT EXISTS (SELECT 1 FROM correlativos WHERE clave = 'CATALOGO_BASE');
+INSERT INTO correlativos (clave, ultimo) VALUES ('CATALOGO_BASE', 1) ON CONFLICT (clave) DO NOTHING;
